@@ -95,6 +95,7 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw
 .actions{margin-top:30px}
 .actions-title{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:30px;color:#fff}
 .actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions-grid .pdf-btn{grid-column:1/-1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 16px;border-radius:15px;border:1.5px solid var(--line);
   background:rgba(255,255,255,.09);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2}
 .btn svg{width:20px;height:20px;flex:none}
@@ -269,7 +270,8 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw
   .print-sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
   .print-sheet th{background:#2a1c78!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left;padding:5pt 6pt;font-size:9pt}
   .print-sheet td{border:.8pt solid #9b8fd8;padding:5pt 6pt;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}
-  .print-sheet tr{break-inside:avoid}
+  .print-sheet thead{display:table-header-group}
+  .print-sheet tr{break-inside:avoid;page-break-inside:avoid}
   .print-sheet .ps-foot{margin-top:10pt;font-size:9pt;color:#555;text-align:center}
 }
 
@@ -337,6 +339,7 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw
   <section class="actions" aria-label="Забрать результат">
     <h2 class="actions-title">Забрать результат</h2>
     <div class="actions-grid">
+      <button type="button" class="btn primary pdf-btn" id="btnPdf">⬇ Скачать PDF</button>
       <button type="button" class="btn" id="btnIcs">Экспорт в календарь (.ics)</button>
       <button type="button" class="btn" id="btnCopy">Скопировать текстом</button>
       <button type="button" class="btn" id="btnPrint">Печать / PDF</button>
@@ -1006,6 +1009,21 @@ function buildPrint(){
   var f=mk('p','ps-foot');f.textContent='Сначала реальные уроки, потом мир. Геймификация без фантика / t.me/game_kwest. © @gamify_guru';root.appendChild(f);
 }
 window.addEventListener('beforeprint',buildPrint);
+/* data for «⬇ Скачать PDF» (pdf/pdf-export.js) */
+window.__svitokToast=toast;
+window.__svitokData=function(){
+  var list=rows.filter(hasContent);
+  return {
+    world:meta.world||'',
+    stats:{total:list.length,ready:list.filter(ready).length,played:list.filter(function(r){return r.played;}).length},
+    rows:list.map(function(r){return {
+      day:fmtDate(r.day),goal:r.goal,subject:r.subject,
+      topicText:r.topic.trim()+(r.outcome.trim()?'\nСможет: '+r.outcome.trim():''),
+      gameText:r.game.trim()+(r.scene.trim()?'\nГде в мире: '+r.scene.trim():''),
+      statusText:(r.played?'Сыграно':'')+(r.rating?(r.played?', ':'')+'оценка '+r.rating+' из 5':'')+(r.notes.trim()?(r.played||r.rating?'\n':'')+r.notes.trim():'')
+    };})
+  };
+};
 $('btnPrint').addEventListener('click',function(){buildPrint();window.print();});
 
 /* ---------- keyboard ---------- */
@@ -1031,5 +1049,6 @@ refreshPull();
 })();
 
 </script>
+<script src="pdf/pdf-export.js" defer></script>
 </body>
 </html>
