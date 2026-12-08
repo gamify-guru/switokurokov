@@ -49,7 +49,7 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw
 .world-label{display:block;font-weight:700;font-size:17px;margin-bottom:8px}
 .world-row{display:flex;gap:10px;flex-wrap:wrap}
 .world-row .field{flex:1 1 260px}
-.field,.lesson input[type=text],.lesson input[type=url],.lesson input[type=date],.lesson select,.lesson textarea{width:100%;min-width:0;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(8,5,34,.55);color:#fff;padding:10px 12px;font-size:16px;line-height:1.35}
+.field,.lesson input[type=text],.lesson input[type=date],.lesson select,.lesson textarea{width:100%;min-width:0;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(8,5,34,.55);color:#fff;padding:10px 12px;font-size:16px;line-height:1.35}
 .field{height:46px}
 .field::placeholder,.lesson textarea::placeholder,.lesson input::placeholder{color:#a79fdc}
 .field:focus,.lesson input:focus,.lesson select:focus,.lesson textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,209,102,.3)}
@@ -108,32 +108,6 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw
 .btn:active{transform:scale(.98)}
 .add-bottom{width:100%;margin-top:16px}
 .toolbar .btn{padding:10px 10px;gap:6px}
-
-/* ---- заполнение по ссылкам ---- */
-.toolbar .btn.wide{grid-column:1/-1}
-.linkfill{margin:-6px 0 22px;padding:14px;border-radius:20px;border:1.5px solid rgba(255,209,102,.35);background:rgba(255,209,102,.06)}
-.linkfill[hidden]{display:none}
-.linkfill h2{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:26px;color:#fff}
-.lf-note{margin:0 0 10px;color:var(--muted);font-size:15px}
-#linkText{display:block;width:100%;min-height:110px;resize:vertical;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(8,5,34,.55);color:#fff;padding:12px 14px;font-size:15px;line-height:1.4;font-family:inherit}
-#linkText::placeholder{color:#a79fdc}
-#linkText:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,209,102,.3)}
-.lf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.lf-status{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.lf-status li{display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14px}
-.lf-status li.ok{border-color:rgba(127,227,171,.55)}
-.lf-status li.same{border-color:rgba(255,209,102,.5)}
-.lf-status li.err{border-color:rgba(255,150,150,.6);background:rgba(255,120,120,.08)}
-.lf-ic{grid-row:span 3;font-size:18px;line-height:1.3;text-align:center}
-.lf-t{font-weight:700;color:#fff;overflow-wrap:anywhere}
-.lf-u{color:#c6bff0;overflow-wrap:anywhere;font-size:13px}
-.lf-m{color:#e4defb}
-.lf-status li.err .lf-m{color:#ffc2c2}
-.lf-show{grid-column:2;justify-self:start;background:none;border:0;color:var(--gold);font:600 14px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
-.row-link{display:flex;gap:8px;align-items:flex-end}
-.row-link .fld{flex:1;min-width:0}
-.row-link a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);color:var(--gold);font-weight:600;font-size:14px;text-decoration:none;background:rgba(255,255,255,.07)}
-.row-link a[hidden]{display:none}
 
 /* lessons: shared */
 .thead{display:none}
@@ -352,18 +326,6 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw
   <section class="toolbar" aria-label="Добавить урок">
     <button type="button" class="btn primary" id="btnAddTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Добавить урок</button>
     <button type="button" class="btn" id="btnExample">Заполнить примером</button>
-    <button type="button" class="btn wide" id="btnLinks" aria-expanded="false" aria-controls="linkPanel">🔗 Заполнить по ссылкам</button>
-  </section>
-
-  <section class="linkfill" id="linkPanel" aria-label="Заполнить по ссылкам" hidden>
-    <h2>🔗 Заполнить по ссылкам</h2>
-    <p class="lf-note">Вставьте ссылки на ваши уроки, по одной в строке. Для каждой ссылки появится строка в «Свитке»: тема, что ученик сможет, формат игры, заметки и сама ссылка. Что не нашлось, остаётся пустым, потом всё можно поправить. Если такая ссылка уже есть, вторая строка не добавляется.</p>
-    <textarea id="linkText" rows="4" spellcheck="false" aria-label="Ссылки на уроки, по одной в строке" placeholder="https://gamify-guru.github.io/TutorCall/letter-iy-twin/&#10;https://gamify-guru.github.io/TutorCall/mystery-at-the-ice-rink/"></textarea>
-    <div class="lf-actions">
-      <button type="button" class="btn primary" id="linkGo">Прочитать ссылки и добавить</button>
-      <button type="button" class="btn" id="linkClose">Свернуть</button>
-    </div>
-    <ul class="lf-status" id="linkStatus" aria-live="polite"></ul>
   </section>
 
   <section class="lessons" id="lessons" aria-label="Уроки">
@@ -505,8 +467,6 @@ var EXAMPLE_TOPIC='want/expect someone to do, make/let, see/hear someone doing';
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
 var SVGNS='http://www.w3.org/2000/svg';
-function safeHref(u){u=String(u||'').trim();if(!/^https?:\/\//i.test(u))return '';try{return new URL(u).href;}catch(e){return '';}}
-function shortLink(u){u=String(u||'').trim();try{var x=new URL(u);return x.host===location.host?(x.pathname+x.search):u;}catch(e){return u;}}
 function oneLine(s){return String(s).replace(/\s+/g,' ').trim();}
 var toastTimer=null;
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
@@ -518,7 +478,6 @@ function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){memory[k]=v;}
 function lsDel(k){try{window.localStorage.removeItem(k);}catch(e){delete memory[k];}}
 
 var seq=0;
-var DEF_SUBJECT='Английский язык';
 function str(v){return (v===undefined||v===null)?'':String(v);}
 function normalize(d){
   d=(d&&typeof d==='object')?d:{};
@@ -527,11 +486,11 @@ function normalize(d){
   r.ideaIndex=str(d.ideaIndex);
   r.played=!!d.played;
   var rt=parseInt(d.rating,10);r.rating=(rt>=0&&rt<=5)?rt:0;
-  r.notes=str(d.notes);r.outcome=str(d.outcome);r.scene=str(d.scene);r.link=str(d.link);
+  r.notes=str(d.notes);r.outcome=str(d.outcome);r.scene=str(d.scene);
   r._id=++seq;
   return r;
 }
-function blank(){return normalize({subject:DEF_SUBJECT});}
+function blank(){return normalize({});}
 function loadRows(){
   var raw=lsGet(STORAGE_KEY),data=[];
   try{data=raw?JSON.parse(raw):[];}catch(e){data=[];}
@@ -555,7 +514,7 @@ function saveMeta(){lsSet(META_KEY,JSON.stringify(meta));}
 function hasGame(r){return r.game.trim()!==''||r.ideaIndex!=='';}
 function ready(r){return r.goal!==''&&r.topic.trim()!=='';}
 function unlocked(r){return ready(r)||hasGame(r);}
-function hasContent(r){return !!(r.day||r.goal||(r.subject&&r.subject!==DEF_SUBJECT)||r.link.trim()||r.topic.trim()||r.game.trim()||r.ideaIndex!==''||r.played||r.rating>0||r.notes.trim()||r.outcome.trim()||r.scene.trim());}
+function hasContent(r){return !!(r.day||r.goal||r.subject||r.topic.trim()||r.game.trim()||r.ideaIndex!==''||r.played||r.rating>0||r.notes.trim()||r.outcome.trim()||r.scene.trim());}
 function missing(r){var m=[];if(!r.goal)m.push('цели');if(!r.topic.trim())m.push('темы');return m;}
 
 function fmtDate(s){
@@ -673,14 +632,10 @@ function buildRow(r,index){
   var cSub=mk('div','cell c-subject');cSub.appendChild(field('Предмет',subj));
   /* topic + outcome */
   var topic=mk('textarea','');topic.setAttribute('data-f','topic');topic.value=r.topic;topic.placeholder='Тема урока (пишете сами)';topic.rows=3;
-  var outcome=mk('textarea','',{maxlength:'300'});outcome.rows=2;outcome.setAttribute('data-f','outcome');outcome.value=r.outcome;outcome.placeholder='например, передать просьбу и расспросить свидетеля';
+  var outcome=mk('textarea','',{maxlength:'200'});outcome.rows=2;outcome.setAttribute('data-f','outcome');outcome.value=r.outcome;outcome.placeholder='например, передать просьбу и расспросить свидетеля';
   var cTopic=mk('div','cell c-topic');
   cTopic.appendChild(field('Тема',topic));
   cTopic.appendChild(field('Что ученик сможет сделать',outcome,'sub','sub-lbl'));
-  var link=mk('input','',{type:'url',maxlength:'400',inputmode:'url',autocomplete:'off',spellcheck:'false'});link.setAttribute('data-f','link');link.value=r.link;link.placeholder='https://… ссылка на урок (необязательно)';
-  var linkOpen=mk('a','',{target:'_blank',rel:'noopener'});linkOpen.textContent='Открыть ↗';linkOpen.hidden=true;
-  var rowLink=mk('div','row-link');rowLink.appendChild(field('Ссылка на урок',link,'sub','sub-lbl'));rowLink.appendChild(linkOpen);
-  cTopic.appendChild(rowLink);
   /* game block */
   var gb=mk('div','cell c-game game-block');
   var lock=mk('p','lock-hint');lock.appendChild(svg(ICON_LOCK));var lockText=mk('span');lock.appendChild(lockText);
@@ -720,7 +675,7 @@ function buildRow(r,index){
   art.appendChild(num);art.appendChild(head);art.appendChild(body);
 
   els[id]={art:art,num:num,head:head,title:title,meta:meta2,state:state,gb:gb,lockText:lockText,
-    f:{day:day,goal:goal,subject:subj,topic:topic,outcome:outcome,link:link,ideaIndex:idea,game:game,scene:scene,played:cb,notes:notes},linkOpen:linkOpen,
+    f:{day:day,goal:goal,subject:subj,topic:topic,outcome:outcome,ideaIndex:idea,game:game,scene:scene,played:cb,notes:notes},
     stars:stars,acts:acts};
   return art;
 }
@@ -737,9 +692,6 @@ function updateRowUI(r){
   if(r.goal){var c=mk('span','chip');c.setAttribute('data-goal',r.goal);c.textContent=r.goal;e.meta.appendChild(c);}
   var d=fmtDate(r.day);if(d){var s=mk('span');s.textContent=d;e.meta.appendChild(s);}
   if(r.subject){var s2=mk('span');s2.textContent=r.subject;e.meta.appendChild(s2);}
-  var safeLink=safeHref(r.link);
-  if(safeLink){var s4=mk('span');s4.textContent='🔗 ссылка';e.meta.appendChild(s4);}
-  e.linkOpen.hidden=!safeLink;if(safeLink)e.linkOpen.href=safeLink;
   if(!e.meta.firstChild){var s3=mk('span');s3.textContent='Нажмите, чтобы заполнить';e.meta.appendChild(s3);}
   var st=r.played?'played':(ready(r)?'ready':'');
   e.state.className='l-state'+(st?' '+st:'');
@@ -984,7 +936,6 @@ function buildText(){
     out.push('   Цель: '+(r.goal||'(не выбрана)'));
     out.push('   Тема: '+(oneLine(r.topic)||'(не указана)'));
     if(r.outcome.trim())out.push('   Что ученик сможет сделать: '+oneLine(r.outcome));
-    if(r.link.trim())out.push('   Ссылка: '+r.link.trim());
     if(r.game.trim()){
       var g=r.game.split(/\r?\n/);out.push('   Игра: '+g[0]);for(var i=1;i<g.length;i++)if(g[i].trim())out.push('         '+g[i]);
     }
@@ -1016,7 +967,6 @@ function buildIcs(){
     var desc=[];
     if(r.goal)desc.push('Цель: '+r.goal);
     if(r.outcome.trim())desc.push('Что ученик сможет сделать: '+oneLine(r.outcome));
-    if(r.link.trim())desc.push('Ссылка: '+r.link.trim());
     if(r.game.trim())desc.push('Игра: '+oneLine(r.game).slice(0,180));
     L.push('BEGIN:VEVENT','UID:svitok-'+date+'-'+count+'-'+r._id+'@gamify_guru','DTSTAMP:'+stamp,
       'DTSTART;VALUE=DATE:'+date,'DTEND;VALUE=DATE:'+nextDay(r.day),
@@ -1050,7 +1000,7 @@ function buildPrint(){
     var tr=mk('tr');
     function td(txt){var c=mk('td');c.textContent=txt;tr.appendChild(c);}
     td(fmtDate(r.day));td(r.goal);td(r.subject);
-    td(r.topic.trim()+(r.outcome.trim()?'\nСможет: '+r.outcome.trim():'')+(r.link.trim()?'\nСсылка: '+shortLink(r.link):''));
+    td(r.topic.trim()+(r.outcome.trim()?'\nСможет: '+r.outcome.trim():''));
     td(r.game.trim()+(r.scene.trim()?'\nГде в мире: '+r.scene.trim():''));
     td((r.played?'Сыграно':'')+(r.rating?(r.played?', ':'')+'оценка '+r.rating+' из 5':'')+(r.notes.trim()?'\n'+r.notes.trim():''));
     tb.appendChild(tr);
@@ -1068,210 +1018,13 @@ window.__svitokData=function(){
     stats:{total:list.length,ready:list.filter(ready).length,played:list.filter(function(r){return r.played;}).length},
     rows:list.map(function(r){return {
       day:fmtDate(r.day),goal:r.goal,subject:r.subject,
-      topicText:r.topic.trim()+(r.outcome.trim()?'\nСможет: '+r.outcome.trim():'')+(r.link.trim()?'\nСсылка: '+shortLink(r.link):''),
+      topicText:r.topic.trim()+(r.outcome.trim()?'\nСможет: '+r.outcome.trim():''),
       gameText:r.game.trim()+(r.scene.trim()?'\nГде в мире: '+r.scene.trim():''),
       statusText:(r.played?'Сыграно':'')+(r.rating?(r.played?', ':'')+'оценка '+r.rating+' из 5':'')+(r.notes.trim()?(r.played||r.rating?'\n':'')+r.notes.trim():'')
     };})
   };
 };
 $('btnPrint').addEventListener('click',function(){buildPrint();window.print();});
-
-
-/* ---------- заполнение по ссылкам ---------- */
-var LF={};
-LF.URL_RE=/https?:\/\/[^\s<>"'«»]+|(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>"'«»]*|\/[A-Za-z0-9._~\/-]+/gi;
-LF.parseLines=function(text){
-  var out=[],seen={};
-  String(text||'').split(/\r?\n/).forEach(function(line){
-    line=line.trim();if(!line)return;
-    var found=line.match(LF.URL_RE);
-    if(!found&&/^[a-z0-9][a-z0-9-]*$/i.test(line))found=['/TutorCall/'+line.toLowerCase()+'/'];
-    if(!found){out.push({raw:line,err:'не похоже на ссылку'});return;}
-    found.forEach(function(f){
-      f=f.replace(/[.,;:)\]]+$/,'');
-      var abs=f;
-      if(!/^https?:\/\//i.test(f)&&f.charAt(0)!=='/')abs='https://'+f;
-      var u;try{u=new URL(abs,location.href);}catch(e){out.push({raw:f,err:'не похоже на ссылку'});return;}
-      if(!/^https?:$/.test(u.protocol)){out.push({raw:f,err:'нужна ссылка http или https'});return;}
-      var k=LF.key(u.href);if(seen[k])return;seen[k]=1;
-      out.push({raw:f,url:u.href,key:k});
-    });
-  });
-  return out;
-};
-/* одинаковый урок по двум адресам (/TutorCall/slug/ и /TutorCall/lessons/slug/) считаем одним */
-LF.key=function(href){
-  try{
-    var u=new URL(href,location.href),p=u.pathname.replace(/index\.html$/i,'').replace(/\/+$/,'');
-    var m=/\/TutorCall\/(?:lessons\/)?([a-z0-9][a-z0-9-]*)$/i.exec(p);
-    return m?u.host+'|tc:'+m[1].toLowerCase():u.host+p+u.search;
-  }catch(e){return String(href||'').trim();}
-};
-LF.slugInfo=function(href){
-  try{
-    var u=new URL(href,location.href),m=/^(.*\/TutorCall\/)(?:lessons\/)?([a-z0-9][a-z0-9-]*)\/?(?:index\.html)?$/i.exec(u.pathname);
-    return m?{base:u.origin+m[1]+'lessons/',slug:m[2].toLowerCase()}:null;
-  }catch(e){return null;}
-};
-LF.fetchHtml=function(url){
-  var ctl=window.AbortController?new AbortController():null,timer=ctl?setTimeout(function(){ctl.abort();},12000):null;
-  return fetch(url,{credentials:'omit',cache:'no-cache',signal:ctl?ctl.signal:undefined}).then(function(r){
-    if(timer)clearTimeout(timer);
-    if(!r.ok)throw new Error(r.status===404?'страница не найдена (404)':'сайт ответил кодом '+r.status);
-    var ct=r.headers.get('content-type')||'';
-    if(ct&&!/html/i.test(ct))throw new Error('это не страница урока (не HTML)');
-    return r.text();
-  },function(){
-    if(timer)clearTimeout(timer);
-    throw new Error('не получилось открыть: нет сети или чужой сайт не разрешает читать страницу');
-  });
-};
-LF.readPage=function(html){
-  var d=new DOMParser().parseFromString(html,'text/html');
-  function meta(sel){var m=d.querySelector(sel);return m?(m.getAttribute('content')||'').trim():'';}
-  var h1=d.querySelector('h1');
-  return {title:(d.title||'').trim(),og:meta('meta[property="og:title"]'),h1:h1?oneLine(h1.textContent):'',desc:meta('meta[name="description"]')||meta('meta[property="og:description"]')};
-};
-LF.catCache={};
-LF.catalog=function(info){
-  if(!info)return Promise.resolve(null);
-  if(!LF.catCache[info.base])LF.catCache[info.base]=LF.fetchHtml(info.base).then(function(html){
-    var d=new DOMParser().parseFromString(html,'text/html'),map={};
-    [].forEach.call(d.querySelectorAll('li > a[href]'),function(a){
-      var h=(a.getAttribute('href')||'').replace(/\/+$/,'').toLowerCase();if(!h||h.indexOf('/')>=0)return;
-      var li=a.parentNode,sp=li.querySelector('.d');
-      map[h]={title:oneLine(a.textContent),desc:sp?oneLine(sp.textContent):''};
-    });
-    return map;
-  }).catch(function(){return null;});
-  return LF.catCache[info.base].then(function(map){return map&&map[info.slug]||null;});
-};
-LF.BOILER=/прогресс сохраня|начать заново|сохраня[ею]тся в браузере|^оформление (?:оригинала|и герои)|^подсказки после ошибок/i;
-LF.OUTCOME_START=/^(?:Учимся|Учим|Ученик|Повторяем|Тренируем|Отрабатываем|Закрепляем|Изучаем|Практикуем|Разбираем|Слушаем|Читаем)(?![а-яё])/;
-LF.FORMATS=[['квест',/квест/i],['детектив',/детектив/i],['комикс',/комикс/i],['тренажёр',/тренажёр|тренажер/i],['диктант',/диктант/i],['лабиринт',/лабиринт/i],['шифр',/шифр/i],['карточки',/карточк/i],['игра на пары',/игра на пар|игра на запоминание/i],['викторина',/викторин/i],['бинго',/бинго/i],['чтение с озвучкой',/озвучк/i]];
-LF.FLAGS=[['домашнее задание',/домашн/i],['код в конце',/(?:^|[^а-яё])код(?:ом|а|у)?(?![а-яё])/i],['рефлексия',/рефлекси/i],['озвучка',/озвучк/i]];
-LF.cut=function(t,n){t=String(t||'').trim();if(t.length<=n)return t;var c=t.slice(0,n-1),i=c.lastIndexOf(' ');return (i>n*0.6?c.slice(0,i):c).replace(/[,;:\s]+$/,'')+'…';};
-LF.cleanTitle=function(t){return oneLine(String(t||'').split(/\s\|\s/)[0]);};
-LF.sentences=function(t){
-  /* делим по . ! ? только вне скобок и кавычек «», чтобы «(Did you…? Yes, I did)» не рвалось */
-  var out=[],cur='',depth=0;
-  for(var i=0;i<t.length;i++){
-    var c=t.charAt(i);cur+=c;
-    if(c==='('||c==='«')depth++;else if((c===')'||c==='»')&&depth>0)depth--;
-    if(depth===0&&/[.!?…]/.test(c)&&/\s/.test(t.charAt(i+1)||'')&&/[А-ЯЁA-Z«"“]/.test((t.slice(i+1).trim().charAt(0))||'')){out.push(cur.trim());cur='';}
-  }
-  if(cur.trim())out.push(cur.trim());
-  return out;
-};
-LF.compose=function(page,cat){
-  var title=(cat&&cat.title)||LF.cleanTitle(page.title||page.og||page.h1);
-  if(!title)return null;
-  var descMain=(cat&&cat.desc)||page.desc||'';
-  var allText=[title,page.title,page.desc,cat&&cat.desc].filter(Boolean).join(' | ');
-  var sents=LF.sentences(descMain);
-  var keep=sents.filter(function(x){return !LF.BOILER.test(x);});
-  var outS=keep.filter(function(x){return LF.OUTCOME_START.test(x);}).slice(0,2);
-  var rest=keep.filter(function(x){return outS.indexOf(x)<0;});
-  var outcome=outS.join(' ');
-  if(!outcome&&rest.length){
-    var m=/^([^]*?)[,:;]\s+(ученик\s[^]*)$/.exec(rest[0]);
-    if(m){outcome=m[2].charAt(0).toUpperCase()+m[2].slice(1);rest[0]=m[1].replace(/[,:;\s]+$/,'')+'.';}
-  }
-  var tags=LF.FORMATS.filter(function(f){return f[1].test(allText);}).map(function(f){return f[0];});
-  var gameParts=[];
-  if(tags.length)gameParts.push('Формат: '+tags.join(', '));
-  var story=LF.cut(rest.slice(0,2).join(' '),420);
-  if(story)gameParts.push(story);
-  var lv=[],m1=/(?:^|[^A-Za-z0-9])([ABC][12])(?![A-Za-z0-9])/.exec(allText);if(m1)lv.push('уровень '+m1[1]);
-  var m2=/(\d{1,2}(?:\s*[-–]\s*\d{1,2})?)\s*-?\s*(?:го\s+)?класс/i.exec(allText);if(m2)lv.push(m2[1].replace(/\s+/g,'')+' класс');
-  else{var m3=/Grade\s*(\d{1,2})/i.exec(allText);if(m3)lv.push('Grade '+m3[1]);}
-  var m4=/Unit\s*\d+(?:\s*[,·.]?\s*Lesson\s*\d+)?/i.exec(allText);if(m4)lv.push(m4[0].replace(/\s+/g,' '));
-  var flags=LF.FLAGS.filter(function(f){return f[1].test(descMain+' '+(page.desc||''));}).map(function(f){return f[0];});
-  var notes=[];
-  if(lv.length)notes.push(lv[0].charAt(0).toUpperCase()+lv[0].slice(1)+(lv.length>1?' · '+lv.slice(1).join(' · '):''));
-  if(flags.length)notes.push('В уроке есть: '+flags.join(', '));
-  return {topic:title,outcome:LF.cut(outcome,300),game:gameParts.join('\n'),notes:notes.join('\n')};
-};
-LF.apply=function(url,key,f){
-  var ex=null;rows.forEach(function(r){if(!ex&&r.link.trim()&&LF.key(r.link)===key)ex=r;});
-  var names={topic:'тема',outcome:'что ученик сможет',game:'игра',notes:'заметки',subject:'предмет',link:'ссылка'};
-  if(ex){
-    var changed=[];
-    ['topic','outcome','game','notes'].forEach(function(k){if(!ex[k].trim()&&f[k]){ex[k]=f[k];changed.push(names[k]);}});
-    if(!ex.subject){ex.subject=DEF_SUBJECT;changed.push(names.subject);}
-    return {state:changed.length?'upd':'same',row:ex,fields:changed};
-  }
-  var r=normalize({subject:DEF_SUBJECT,topic:f.topic,outcome:f.outcome,game:f.game,notes:f.notes,link:url});
-  /* пустые заготовки не нужны: новые строки встают на их место */
-  rows=rows.filter(hasContent);
-  rows.push(r);
-  var fl=['тема'];if(f.outcome)fl.push(names.outcome);if(f.game)fl.push(names.game);if(f.notes)fl.push(names.notes);fl.push(names.link);
-  return {state:'new',row:r,fields:fl};
-};
-LF.addStatus=function(){
-  var li=document.createElement('li'),ic=document.createElement('span'),t=document.createElement('span'),u=document.createElement('span'),m=document.createElement('span');
-  ic.className='lf-ic';ic.textContent='…';t.className='lf-t';u.className='lf-u';m.className='lf-m';
-  li.appendChild(ic);li.appendChild(t);li.appendChild(u);li.appendChild(m);
-  $('linkStatus').appendChild(li);
-  return {li:li,set:function(cls,icon,title,url,msg,rowId){
-    li.className=cls;ic.textContent=icon;t.textContent=title;u.textContent=url;m.textContent=msg;
-    var old=li.querySelector('.lf-show');if(old)old.remove();
-    if(rowId){var b=document.createElement('button');b.type='button';b.className='lf-show';b.textContent='Показать строку';b.setAttribute('data-rid',String(rowId));li.appendChild(b);}
-  }};
-};
-LF.running=false;
-LF.run=function(){
-  if(LF.running)return Promise.resolve();
-  var items=LF.parseLines($('linkText').value);
-  var box=$('linkStatus');box.textContent='';
-  if(!items.length){toast('Вставьте хотя бы одну ссылку');return Promise.resolve();}
-  if(items.length>40){items=items.slice(0,40);toast('Беру первые 40 ссылок');}
-  LF.running=true;$('linkGo').disabled=true;
-  var counts={new:0,upd:0,same:0,err:0},firstId=null;
-  var chain=Promise.resolve();
-  items.forEach(function(it){
-    var st=LF.addStatus();
-    if(it.err){counts.err++;st.set('err','✗',it.raw,'',it.err);return;}
-    st.set('','…',it.url,'','Читаю страницу…');
-    chain=chain.then(function(){
-      return LF.fetchHtml(it.url).then(function(html){
-        var page=LF.readPage(html);
-        return LF.catalog(LF.slugInfo(it.url)).then(function(cat){
-          var f=LF.compose(page,cat);
-          if(!f)throw new Error('на странице не нашлось названия урока');
-          var res=LF.apply(it.url,it.key,f);
-          counts[res.state]++;
-          if(res.state!=='same'&&firstId===null)firstId=res.row._id;
-          var msg=res.state==='new'?'Добавлено. Заполнено: '+res.fields.join(', ')+'.'
-            :res.state==='upd'?'Такая ссылка уже была в «Свитке», дополнила пустые поля: '+res.fields.join(', ')+'. Ваш текст не тронут.'
-            :'Такая ссылка уже есть в «Свитке», ничего не изменилось. Ваш текст не тронут.';
-          st.set(res.state==='same'?'same':'ok',res.state==='same'?'↺':'✓',res.row.topic||f.topic,it.url,msg,res.row._id);
-          renderList();saveRows();
-        });
-      }).catch(function(e){counts.err++;st.set('err','✗',it.url,'','Не удалось прочитать: '+(e&&e.message?e.message:'ошибка')+'.');});
-    });
-  });
-  return chain.then(function(){
-    LF.running=false;$('linkGo').disabled=false;
-    userAction=true;
-    var parts=[];if(counts.new)parts.push('добавлено '+counts.new);if(counts.upd)parts.push('дополнено '+counts.upd);if(counts.same)parts.push('уже были '+counts.same);if(counts.err)parts.push('не вышло '+counts.err);
-    toast(parts.join(', ')||'Готово');
-    if(firstId!==null){openSet[firstId]=true;renderList();}
-    return counts;
-  });
-};
-LF.showRow=function(id){
-  openSet[id]=true;renderList();
-  var e=els[id];if(e)e.art.scrollIntoView({behavior:'smooth',block:'center'});
-};
-$('btnLinks').addEventListener('click',function(){
-  var p=$('linkPanel'),open=p.hidden;p.hidden=!open;this.setAttribute('aria-expanded',String(open));
-  if(open){p.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(function(){$('linkText').focus({preventScroll:true});},30);}
-});
-$('linkClose').addEventListener('click',function(){$('linkPanel').hidden=true;$('btnLinks').setAttribute('aria-expanded','false');$('btnLinks').focus();});
-$('linkGo').addEventListener('click',function(){LF.run();});
-$('linkStatus').addEventListener('click',function(e){var b=e.target.closest('.lf-show');if(b)LF.showRow(parseInt(b.getAttribute('data-rid'),10));});
-window.__svitokLinks=LF;
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown',function(e){
